@@ -1,0 +1,10 @@
+﻿{"ts":"2025-09-17T10:05:01Z","level":"INFO","service":"auth-ms","msg":"token issued","user":"u-88"}
+{"ts":"2025-09-17T10:05:03Z","level":"WARN","service":"auth-ms","msg":"suspicious login pattern","ip":"10.2.1.9"}
+{"ts":"2025-09-17T10:05:05Z","level":"ERROR","service":"auth-ms","msg":"db deadlock detected","retry":1}
+{"ts":"2025-09-17T10:05:06Z","level":"ERROR","service":"auth-ms","msg":"db deadlock detected","retry":2}
+{"ts":"2025-09-17T10:05:08Z","level":"ERROR","service":"auth-ms","msg":"timeout to profile-ms","timeoutMs":3000}
+{"ts":"2025-09-17T10:05:10Z","level":"WARN","service":"auth-ms","msg":"fallback to cached profile"}
+{"ts":"2025-09-17T10:05:12Z","level":"ERROR","service":"auth-ms","msg":"payment failed while provisioning add-on","addon":"pro"}
+
+
+

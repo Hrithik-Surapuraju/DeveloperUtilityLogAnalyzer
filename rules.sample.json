@@ -1,0 +1,14 @@
+[
+  {
+    "name": "timeout_event",
+    "pattern": "(?i)timeout"
+  },
+  {
+    "name": "payment_failure",
+    "pattern": "(?i)payment failed|failure"
+  },
+  {
+    "name": "panic_detected",
+    "pattern": "(?i)panic|fatal"
+  }
+]

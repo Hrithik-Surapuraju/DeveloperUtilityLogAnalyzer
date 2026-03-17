@@ -1,0 +1,13 @@
+﻿2025-09-13 09:14:59 INFO [worker-A] job=start name=invoice-reconciler runId=run-991
+2025-09-13 09:15:06 DEBUG [worker-A] fetched records=2400 partition=3
+2025-09-13 09:15:11 WARN [worker-A] partial failure while syncing invoiceId=inv-7789 reason=timeout
+2025-09-13 09:15:13 ERROR [worker-A] external API failure provider=erp status=503
+2025-09-13 09:15:13 FATAL [worker-A] panic during reconcile runId=run-991 item=inv-7789
+2025-09-13 09:15:13 ERROR System.NullReferenceException: Object reference not set to an instance of an object.
+   at ReconcileWorker.Process(Invoice inv) in /src/ReconcileWorker.cs:line 87
+   at ReconcileWorker.Run() in /src/ReconcileWorker.cs:line 41
+2025-09-13 09:15:16 INFO [worker-A] attempting graceful shutdown
+2025-09-13 09:15:20 INFO [worker-A] job=end name=invoice-reconciler runId=run-991 status=FAILED
+
+
+

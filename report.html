@@ -1,0 +1,71 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Log Analyzer Report</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; margin: 20px; }
+h1, h2 { margin-bottom: 8px; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 18px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background: #f4f4f4; }
+.small { color: #666; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Log Analyzer Report</h1>
+<p class="small">Generated: 2026-03-11T15:47:02</p>
+<p>Files: .\sample.log</p>
+<p>Total matching entries: 8</p>
+
+<h2>Severity Counts</h2>
+<table><tr><th>Severity</th><th>Count</th></tr>
+<tr><td>fatal</td><td>1</td></tr>
+<tr><td>error</td><td>2</td></tr>
+<tr><td>warn</td><td>1</td></tr>
+<tr><td>info</td><td>3</td></tr>
+<tr><td>debug</td><td>1</td></tr>
+<tr><td>trace</td><td>0</td></tr>
+</table>
+
+<h2>Top Sources</h2>
+<table><tr><th>Source</th><th>Count</th></tr>
+<tr><td>PaymentService</td><td>2</td></tr>
+<tr><td>unknown</td><td>2</td></tr>
+<tr><td>Worker</td><td>1</td></tr>
+<tr><td>AuthService</td><td>1</td></tr>
+<tr><td>com.example.client.NetworkClient</td><td>1</td></tr>
+<tr><td>Scheduler</td><td>1</td></tr>
+</table>
+
+<h2>Top Anomalies</h2>
+<table><tr><th>Anomaly</th><th>Count</th></tr>
+<tr><td>panic_detected</td><td>1</td></tr>
+<tr><td>timeout_event</td><td>1</td></tr>
+<tr><td>payment_failure</td><td>1</td></tr>
+</table>
+
+<h2>Top Messages</h2>
+<table><tr><th>Count</th><th>Message</th></tr>
+<tr><td>2</td><td></td></tr>
+<tr><td>1</td><td>2025-09-03 10:00:08 DEBUG [Scheduler] Running cleanup job</td></tr>
+<tr><td>1</td><td>2025-09-03 10:00:10 FATAL [Worker] Panic while processing queue item=77</td></tr>
+<tr><td>1</td><td>2025-09-03 10:00:01 INFO [AuthService] Login success user=42</td></tr>
+<tr><td>1</td><td>2025-09-03 10:00:03 WARN [PaymentService] Retry payment request id=abc123</td></tr>
+<tr><td>1</td><td>2025-09-03 10:00:05 ERROR [PaymentService] Payment failed id=abc123 code=502</td></tr>
+<tr><td>1</td><td>2025-09-03 10:00:07 ERROR com.example.client.NetworkClient Timeout while calling /charge</td></tr>
+</table>
+
+<h2>Sample Issues</h2>
+<table><tr><th>Severity</th><th>File</th><th>Line</th><th>Anomalies</th><th>Message</th></tr>
+<tr><td>info</td><td>.\sample.log</td><td>1</td><td></td><td>2025-09-03 10:00:01 INFO [AuthService] Login success user=42</td></tr>
+<tr><td>warn</td><td>.\sample.log</td><td>2</td><td></td><td>2025-09-03 10:00:03 WARN [PaymentService] Retry payment request id=abc123</td></tr>
+<tr><td>error</td><td>.\sample.log</td><td>3</td><td>payment_failure</td><td>2025-09-03 10:00:05 ERROR [PaymentService] Payment failed id=abc123 code=502</td></tr>
+<tr><td>error</td><td>.\sample.log</td><td>4</td><td>timeout_event</td><td>2025-09-03 10:00:07 ERROR com.example.client.NetworkClient Timeout while calling /charge</td></tr>
+<tr><td>debug</td><td>.\sample.log</td><td>5</td><td></td><td>2025-09-03 10:00:08 DEBUG [Scheduler] Running cleanup job</td></tr>
+<tr><td>fatal</td><td>.\sample.log</td><td>6</td><td>panic_detected</td><td>2025-09-03 10:00:10 FATAL [Worker] Panic while processing queue item=77</td></tr>
+<tr><td>info</td><td>.\sample.log</td><td>7</td><td></td><td></td></tr>
+<tr><td>info</td><td>.\sample.log</td><td>8</td><td></td><td></td></tr>
+</table>
+</body>
+</html>

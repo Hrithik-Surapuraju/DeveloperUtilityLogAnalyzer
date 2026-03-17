@@ -1,0 +1,14 @@
+﻿2025-09-11 09:15:01 INFO [api-gateway] Request started traceId=trc-001 path=/v1/payments
+2025-09-11 09:15:02 WARN [api-gateway] Slow upstream response upstream=payments-ms latencyMs=1820
+2025-09-11 09:15:03 ERROR [api-gateway] Upstream call failed status=502 upstream=payments-ms traceId=trc-001
+2025-09-11 09:15:03 ERROR java.net.SocketTimeoutException: Read timed out
+	at okhttp3.internal.http2.Http2Stream$StreamTimeout.newTimeoutException(Http2Stream.kt:675)
+	at okhttp3.internal.http2.Http2Stream$StreamTimeout.exitAndThrowIfTimedOut(Http2Stream.kt:684)
+	at okhttp3.internal.http2.Http2Stream.takeHeaders(Http2Stream.kt:146)
+2025-09-11 09:15:04 INFO [api-gateway] Request ended traceId=trc-001 status=502 durationMs=3022
+2025-09-11 09:16:10 INFO [api-gateway] Request started traceId=trc-002 path=/v1/users/42
+2025-09-11 09:16:10 DEBUG [auth-filter] JWT validated sub=user-42
+2025-09-11 09:16:11 INFO [api-gateway] Request ended traceId=trc-002 status=200 durationMs=132
+
+
+

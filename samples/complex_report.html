@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Log Analyzer Report</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; margin: 20px; }
+h1, h2 { margin-bottom: 8px; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 18px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background: #f4f4f4; }
+.small { color: #666; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Log Analyzer Report</h1>
+<p class="small">Generated: 2025-09-04T16:01:38</p>
+<p>Files: .\samples\complex_gateway.log, .\samples\complex_payments.log, .\samples\complex_worker.log, .\samples\complex_orders.log, .\samples\complex_auth_json.log</p>
+<p>Total matching entries: 24</p>
+
+<h2>Severity Counts</h2>
+<table><tr><th>Severity</th><th>Count</th></tr>
+<tr><td>fatal</td><td>2</td></tr>
+<tr><td>error</td><td>14</td></tr>
+<tr><td>warn</td><td>8</td></tr>
+<tr><td>info</td><td>0</td></tr>
+<tr><td>debug</td><td>0</td></tr>
+<tr><td>trace</td><td>0</td></tr>
+</table>
+
+<h2>Top Sources</h2>
+<table><tr><th>Source</th><th>Count</th></tr>
+<tr><td>order-api</td><td>5</td></tr>
+<tr><td>payments-ms</td><td>4</td></tr>
+<tr><td>worker-A</td><td>3</td></tr>
+<tr><td>api-gateway</td><td>2</td></tr>
+<tr><td>{"ts":"2025-09-04T10:05:05Z","level":"ER</td><td>1</td></tr>
+<tr><td>{"ts":"2025-09-04T10:05:06Z","level":"ER</td><td>1</td></tr>
+<tr><td>{"ts":"2025-09-04T10:05:08Z","level":"ER</td><td>1</td></tr>
+<tr><td>{"ts":"2025-09-04T10:05:12Z","level":"ER</td><td>1</td></tr>
+<tr><td>{"ts":"2025-09-04T10:05:10Z","level":"WA</td><td>1</td></tr>
+<tr><td>System.NullReferenceException</td><td>1</td></tr>
+</table>
+
+<h2>Top Anomalies</h2>
+<table><tr><th>Anomaly</th><th>Count</th></tr>
+<tr><td>payment_failure</td><td>6</td></tr>
+<tr><td>timeout_event</td><td>5</td></tr>
+<tr><td>panic_detected</td><td>2</td></tr>
+</table>
+
+<h2>Top Messages</h2>
+<table><tr><th>Count</th><th>Message</th></tr>
+<tr><td>1</td><td>2025-09-04 10:00:04 ERROR [order-api] payment failed orderId=ord-1001 code=CARD_DECLINED</td></tr>
+<tr><td>1</td><td>2025-09-04 10:00:04 ERROR java.io.IOException: Broken pipe while sending response</td></tr>
+<tr><td>1</td><td>2025-09-04 10:00:05 FATAL [order-api] panic unrecoverable state orderId=ord-1001</td></tr>
+<tr><td>1</td><td>2025-09-04 10:00:02 ERROR [order-api] downstream failure service=inventory status=504 traceId=trc-9001</td></tr>
+<tr><td>1</td><td>2025-09-04 10:00:02 ERROR [inventory-ms] timeout while reserving sku=SKU-991 qty=2 warehouse=us-east-1</td></tr>
+<tr><td>1</td><td>2025-09-04 10:00:03 WARN [order-api] retrying reserve call attempt=2 reason=timeout</td></tr>
+<tr><td>1</td><td>{"ts":"2025-09-04T10:05:08Z","level":"ERROR","service":"auth-ms","msg":"timeout to profile-ms","timeoutMs":3000}</td></tr>
+<tr><td>1</td><td>{"ts":"2025-09-04T10:05:10Z","level":"WARN","service":"auth-ms","msg":"fallback to cached profile"}</td></tr>
+<tr><td>1</td><td>{"ts":"2025-09-04T10:05:12Z","level":"ERROR","service":"auth-ms","msg":"payment failed while provisioning add-on","addon</td></tr>
+<tr><td>1</td><td>{"ts":"2025-09-04T10:05:03Z","level":"WARN","service":"auth-ms","msg":"suspicious login pattern","ip":"10.2.1.9"}</td></tr>
+</table>
+
+<h2>Sample Issues</h2>
+<table><tr><th>Severity</th><th>File</th><th>Line</th><th>Anomalies</th><th>Message</th></tr>
+<tr><td>warn</td><td>.\samples\complex_gateway.log</td><td>2</td><td></td><td>2025-09-04 09:15:02 WARN [api-gateway] Slow upstream response upstream=payments-ms latencyMs=1820</td></tr>
+<tr><td>error</td><td>.\samples\complex_gateway.log</td><td>3</td><td></td><td>2025-09-04 09:15:03 ERROR [api-gateway] Upstream call failed status=502 upstream=payments-ms traceId=trc-001</td></tr>
+<tr><td>error</td><td>.\samples\complex_gateway.log</td><td>4</td><td>timeout_event</td><td>2025-09-04 09:15:03 ERROR java.net.SocketTimeoutException: Read timed out</td></tr>
+<tr><td>warn</td><td>.\samples\complex_payments.log</td><td>2</td><td></td><td>2025-09-04T09:15:02 WARN [payments-ms] retrying DB transaction id=ch_100 attempt=1 reason=deadlock</td></tr>
+<tr><td>warn</td><td>.\samples\complex_payments.log</td><td>3</td><td></td><td>2025-09-04T09:15:02 WARN [payments-ms] retrying DB transaction id=ch_100 attempt=2 reason=deadlock</td></tr>
+<tr><td>error</td><td>.\samples\complex_payments.log</td><td>4</td><td>payment_failure</td><td>2025-09-04T09:15:03 ERROR [payments-ms] payment failed id=ch_100 provider=stripe code=RATE_LIMIT</td></tr>
+<tr><td>error</td><td>.\samples\complex_payments.log</td><td>5</td><td></td><td>2025-09-04T09:15:03 ERROR [payments-ms] exception=java.lang.IllegalStateException message="Cannot transition from AUTHORIZED to FAILED"</td></tr>
+<tr><td>warn</td><td>.\samples\complex_worker.log</td><td>3</td><td>timeout_event, payment_failure</td><td>2025-09-04 09:15:11 WARN [worker-A] partial failure while syncing invoiceId=inv-7789 reason=timeout</td></tr>
+<tr><td>error</td><td>.\samples\complex_worker.log</td><td>4</td><td>payment_failure</td><td>2025-09-04 09:15:13 ERROR [worker-A] external API failure provider=erp status=503</td></tr>
+<tr><td>fatal</td><td>.\samples\complex_worker.log</td><td>5</td><td>panic_detected</td><td>2025-09-04 09:15:13 FATAL [worker-A] panic during reconcile runId=run-991 item=inv-7789</td></tr>
+<tr><td>error</td><td>.\samples\complex_worker.log</td><td>6</td><td></td><td>2025-09-04 09:15:13 ERROR System.NullReferenceException: Object reference not set to an instance of an object.</td></tr>
+<tr><td>warn</td><td>.\samples\complex_orders.log</td><td>2</td><td></td><td>2025-09-04 10:00:01 WARN [order-api] idempotency replay detected key=idem-3f90</td></tr>
+<tr><td>error</td><td>.\samples\complex_orders.log</td><td>3</td><td>payment_failure</td><td>2025-09-04 10:00:02 ERROR [order-api] downstream failure service=inventory status=504 traceId=trc-9001</td></tr>
+<tr><td>error</td><td>.\samples\complex_orders.log</td><td>4</td><td>timeout_event</td><td>2025-09-04 10:00:02 ERROR [inventory-ms] timeout while reserving sku=SKU-991 qty=2 warehouse=us-east-1</td></tr>
+<tr><td>warn</td><td>.\samples\complex_orders.log</td><td>6</td><td>timeout_event</td><td>2025-09-04 10:00:03 WARN [order-api] retrying reserve call attempt=2 reason=timeout</td></tr>
+<tr><td>error</td><td>.\samples\complex_orders.log</td><td>7</td><td>payment_failure</td><td>2025-09-04 10:00:04 ERROR [order-api] payment failed orderId=ord-1001 code=CARD_DECLINED</td></tr>
+<tr><td>error</td><td>.\samples\complex_orders.log</td><td>8</td><td></td><td>2025-09-04 10:00:04 ERROR java.io.IOException: Broken pipe while sending response</td></tr>
+<tr><td>fatal</td><td>.\samples\complex_orders.log</td><td>9</td><td>panic_detected</td><td>2025-09-04 10:00:05 FATAL [order-api] panic unrecoverable state orderId=ord-1001</td></tr>
+<tr><td>warn</td><td>.\samples\complex_auth_json.log</td><td>2</td><td></td><td>{"ts":"2025-09-04T10:05:03Z","level":"WARN","service":"auth-ms","msg":"suspicious login pattern","ip":"10.2.1.9"}</td></tr>
+<tr><td>error</td><td>.\samples\complex_auth_json.log</td><td>3</td><td></td><td>{"ts":"2025-09-04T10:05:05Z","level":"ERROR","service":"auth-ms","msg":"db deadlock detected","retry":1}</td></tr>
+</table>
+</body>
+</html>
+
+

@@ -1,0 +1,8 @@
+﻿2025-09-03 10:00:01 INFO [AuthService] Login success user=42
+2025-09-03 10:00:03 WARN [PaymentService] Retry payment request id=abc123
+2025-09-03 10:00:05 ERROR [PaymentService] Payment failed id=abc123 code=502
+2025-09-03 10:00:07 ERROR com.example.client.NetworkClient Timeout while calling /charge
+2025-09-03 10:00:08 DEBUG [Scheduler] Running cleanup job
+2025-09-03 10:00:10 FATAL [Worker] Panic while processing queue item=77
+
+

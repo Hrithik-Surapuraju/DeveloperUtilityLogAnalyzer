@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Log Analyzer Report</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; margin: 20px; }
+h1, h2 { margin-bottom: 8px; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 18px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background: #f4f4f4; }
+.small { color: #666; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Log Analyzer Report</h1>
+<p class="small">Generated: 2026-03-11T15:47:03</p>
+<p>Files: .\samples\very_large_mixed.log</p>
+<p>Total matching entries: 1190</p>
+
+<h2>Severity Counts</h2>
+<table><tr><th>Severity</th><th>Count</th></tr>
+<tr><td>fatal</td><td>12</td></tr>
+<tr><td>error</td><td>564</td></tr>
+<tr><td>warn</td><td>614</td></tr>
+<tr><td>info</td><td>0</td></tr>
+<tr><td>debug</td><td>0</td></tr>
+<tr><td>trace</td><td>0</td></tr>
+</table>
+
+<h2>Top Sources</h2>
+<table><tr><th>Source</th><th>Count</th></tr>
+<tr><td>api-gateway</td><td>159</td></tr>
+<tr><td>payments-ms</td><td>159</td></tr>
+<tr><td>order-api</td><td>158</td></tr>
+<tr><td>inventory-ms</td><td>158</td></tr>
+<tr><td>worker-A</td><td>158</td></tr>
+<tr><td>auth-ms</td><td>158</td></tr>
+<tr><td>{"ts":"2025-09-22T17:13:24Z","level":"ER</td><td>1</td></tr>
+<tr><td>{"ts":"2025-09-22T17:11:52Z","level":"ER</td><td>1</td></tr>
+<tr><td>{"ts":"2025-09-22T17:12:38Z","level":"ER</td><td>1</td></tr>
+<tr><td>{"ts":"2025-09-22T17:14:10Z","level":"ER</td><td>1</td></tr>
+</table>
+
+<h2>Top Anomalies</h2>
+<table><tr><th>Anomaly</th><th>Count</th></tr>
+<tr><td>payment_failure</td><td>491</td></tr>
+<tr><td>timeout_event</td><td>130</td></tr>
+<tr><td>panic_detected</td><td>12</td></tr>
+</table>
+
+<h2>Top Messages</h2>
+<table><tr><th>Count</th><th>Message</th></tr>
+<tr><td>1</td><td>2025-09-22 13:13:12 ERROR [api-gateway] downstream failure status=504 id=evt-7992</td></tr>
+<tr><td>1</td><td>2025-09-22 13:13:19 WARN [payments-ms] high latency detected attempt=5</td></tr>
+<tr><td>1</td><td>2025-09-22 13:12:56 FATAL [worker-A] fatal corruption detected traceId=trc-7976</td></tr>
+<tr><td>1</td><td>2025-09-22 13:13:00 WARN [api-gateway] Slow upstream response attempt=1</td></tr>
+<tr><td>1</td><td>{"ts":"2025-09-22T17:13:24Z","level":"ERROR","service":"api-gateway","msg":"payment failed while provisioning add-on","s</td></tr>
+<tr><td>1</td><td>2025-09-22 13:13:57 WARN [auth-ms] fallback to cached profile attempt=3</td></tr>
+<tr><td>1</td><td>{"ts":"2025-09-22T17:14:10Z","level":"ERROR","service":"order-api","msg":"payment failed while provisioning add-on","seq</td></tr>
+<tr><td>1</td><td>2025-09-22 13:13:38 WARN [worker-A] partial failure while syncing attempt=4</td></tr>
+<tr><td>1</td><td>2025-09-22 13:13:49 ERROR [payments-ms] System.NullReferenceException: Object reference not set id=evt-8029</td></tr>
+<tr><td>1</td><td>{"ts":"2025-09-22T17:11:52Z","level":"ERROR","service":"order-api","msg":"payment failed while provisioning add-on","seq</td></tr>
+</table>
+
+<h2>Sample Issues</h2>
+<table><tr><th>Severity</th><th>File</th><th>Line</th><th>Anomalies</th><th>Message</th></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>19</td><td></td><td>2025-09-22 11:00:19 WARN [payments-ms] high latency detected attempt=5</td></tr>
+<tr><td>error</td><td>.\samples\very_large_mixed.log</td><td>37</td><td>payment_failure</td><td>2025-09-22 11:00:37 ERROR [payments-ms] downstream failure status=504 id=evt-37</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>38</td><td>payment_failure</td><td>2025-09-22 11:00:38 WARN [worker-A] partial failure while syncing attempt=4</td></tr>
+<tr><td>error</td><td>.\samples\very_large_mixed.log</td><td>46</td><td>payment_failure</td><td>{"ts":"2025-09-22T15:00:46Z","level":"ERROR","service":"order-api","msg":"payment failed while provisioning add-on","seq":46}</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>57</td><td></td><td>2025-09-22 11:00:57 WARN [auth-ms] fallback to cached profile attempt=3</td></tr>
+<tr><td>error</td><td>.\samples\very_large_mixed.log</td><td>74</td><td></td><td>2025-09-22 11:01:14 ERROR [worker-A] System.NullReferenceException: Object reference not set id=evt-74</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>76</td><td></td><td>2025-09-22 11:01:16 WARN [order-api] retrying DB transaction attempt=2</td></tr>
+<tr><td>error</td><td>.\samples\very_large_mixed.log</td><td>92</td><td>payment_failure</td><td>{"ts":"2025-09-22T15:01:32Z","level":"ERROR","service":"worker-A","msg":"payment failed while provisioning add-on","seq":92}</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>95</td><td></td><td>2025-09-22 11:01:35 WARN [inventory-ms] Slow upstream response attempt=1</td></tr>
+<tr><td>error</td><td>.\samples\very_large_mixed.log</td><td>111</td><td>timeout_event</td><td>2025-09-22 11:01:51 ERROR [auth-ms] timeout while reserving sku id=evt-111</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>114</td><td></td><td>2025-09-22 11:01:54 WARN [api-gateway] high latency detected attempt=5</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>133</td><td>payment_failure</td><td>2025-09-22 11:02:13 WARN [payments-ms] partial failure while syncing attempt=4</td></tr>
+<tr><td>error</td><td>.\samples\very_large_mixed.log</td><td>138</td><td>payment_failure</td><td>{"ts":"2025-09-22T15:02:18Z","level":"ERROR","service":"api-gateway","msg":"payment failed while provisioning add-on","seq":138}</td></tr>
+<tr><td>error</td><td>.\samples\very_large_mixed.log</td><td>148</td><td>timeout_event</td><td>2025-09-22 11:02:28 ERROR [order-api] java.net.SocketTimeoutException: Read timed out id=evt-148</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>152</td><td></td><td>2025-09-22 11:02:32 WARN [worker-A] fallback to cached profile attempt=3</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>171</td><td></td><td>2025-09-22 11:02:51 WARN [auth-ms] retrying DB transaction attempt=2</td></tr>
+<tr><td>error</td><td>.\samples\very_large_mixed.log</td><td>184</td><td>payment_failure</td><td>{"ts":"2025-09-22T15:03:04Z","level":"ERROR","service":"order-api","msg":"payment failed while provisioning add-on","seq":184}</td></tr>
+<tr><td>error</td><td>.\samples\very_large_mixed.log</td><td>185</td><td>payment_failure</td><td>2025-09-22 11:03:05 ERROR [inventory-ms] payment failed id=evt-185</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>190</td><td></td><td>2025-09-22 11:03:10 WARN [order-api] Slow upstream response attempt=1</td></tr>
+<tr><td>warn</td><td>.\samples\very_large_mixed.log</td><td>209</td><td></td><td>2025-09-22 11:03:29 WARN [inventory-ms] high latency detected attempt=5</td></tr>
+</table>
+</body>
+</html>

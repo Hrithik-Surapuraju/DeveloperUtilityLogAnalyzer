@@ -1,0 +1,12 @@
+﻿2025-09-16 10:00:01 INFO [order-api] requestId=req-9001 POST /orders start customerId=c-44
+2025-09-16 10:00:01 WARN [order-api] idempotency replay detected key=idem-3f90
+2025-09-16 10:00:02 ERROR [order-api] downstream failure service=inventory status=504 traceId=trc-9001
+2025-09-16 10:00:02 ERROR [inventory-ms] timeout while reserving sku=SKU-991 qty=2 warehouse=us-east-1
+2025-09-16 10:00:03 INFO [order-api] compensating transaction started orderId=ord-1001
+2025-09-16 10:00:03 WARN [order-api] retrying reserve call attempt=2 reason=timeout
+2025-09-16 10:00:04 ERROR [order-api] payment failed orderId=ord-1001 code=CARD_DECLINED
+2025-09-16 10:00:04 ERROR java.io.IOException: Broken pipe while sending response
+2025-09-16 10:00:05 FATAL [order-api] panic unrecoverable state orderId=ord-1001
+
+
+
